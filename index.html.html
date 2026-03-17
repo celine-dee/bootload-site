@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bootload AI App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      background: #38bdf8;
+      color: black;
+      cursor: pointer;
+    }
+
+    .response {
+      margin-top: 15px;
+      background: #020617;
+      padding: 10px;
+      border-radius: 5px;
+      min-height: 50px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Bootload AI Demo</h2>
+
+  <input id="prompt" placeholder="Enter your prompt..." />
+  <button onclick="sendRequest()">Send</button>
+
+  <div class="response" id="response">Response will appear here...</div>
+</div>
+
+<script>
+  async function sendRequest() {
+    const prompt = document.getElementById("prompt").value;
+    const responseBox = document.getElementById("response");
+
+    responseBox.innerText = "Loading...";
+
+    try {
+      const res = await fetch("https://api.bootload.ai/v1/YOUR_ENDPOINT", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer YOUR_API_KEY"
+        },
+        body: JSON.stringify({
+          prompt: prompt
+        })
+      });
+
+      const data = await res.json();
+
+      responseBox.innerText = JSON.stringify(data, null, 2);
+    } catch (err) {
+      responseBox.innerText = "Error: " + err.message;
+    }
+  }
+</script>
+
+</body>
+</html>
